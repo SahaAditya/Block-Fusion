@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Block Fusion</title>
 <meta name="claude:search" content="Block Fusion is a casual block puzzle game: drag three random shapes onto an 8 by 8 board, fill rows and columns to clear them, and chain clears into combos for bonus points. Rounded, glossy candy-coloured blocks sit on a dark board. It plays like a block-placement line-clearing puzzle with levels, coins, an undo, a revive and local high scores.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#26243c">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE occasion: a relaxing, colourful arcade puzzle
    IDEA a glossy toy tray of geometric energy blocks
@@ -517,6 +523,9 @@ function start(data) {
 }
 window.claude?.hot?.snapshot?.(() => ({ save, st }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+
+/* ---------- offline / installable app ---------- */
+try { if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
 }
 </script>
 </body>
