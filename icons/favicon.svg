@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Block Fusion">
+  <title>Block Fusion</title>
+  <rect x="0.00" y="0.00" width="64.00" height="64.00" rx="14.40" fill="#26243c"/>
+  <rect x="40.73" y="25.56" width="12.39" height="12.39" rx="2.97" fill="#34324f"/>
+  <rect x="25.80" y="40.48" width="12.39" height="12.39" rx="2.97" fill="#34324f"/>
+  <rect x="40.73" y="40.48" width="12.39" height="12.39" rx="2.97" fill="#34324f"/>
+  <rect x="41.23" y="40.98" width="11.40" height="11.40" rx="5.70" fill="#593a5b"/>
+  <rect x="42.82" y="42.57" width="8.21" height="8.21" rx="4.10" fill="#7d4166"/>
+  <polygon points="46.92,41.26 47.97,45.63 52.34,46.68 47.97,47.72 46.92,52.09 45.88,47.72 41.51,46.68 45.88,45.63" fill="#ffe98a"/>
+  <rect x="46.01" y="45.77" width="1.82" height="1.82" rx="0.91" fill="#ffffff"/>
+  <rect x="10.88" y="10.63" width="12.39" height="12.39" rx="2.97" fill="#b8831c"/>
+  <rect x="10.88" y="10.63" width="12.39" height="10.90" rx="2.97" fill="#ffb627"/>
+  <rect x="11.87" y="11.38" width="10.41" height="1.73" rx="0.87" fill="#ffcd6c"/>
+  <rect x="12.99" y="13.73" width="3.35" height="1.61" rx="0.81" fill="#ffe3ad"/>
+  <rect x="25.80" y="10.63" width="12.39" height="12.39" rx="2.97" fill="#b8831c"/>
+  <rect x="25.80" y="10.63" width="12.39" height="10.90" rx="2.97" fill="#ffb627"/>
+  <rect x="26.80" y="11.38" width="10.41" height="1.73" rx="0.87" fill="#ffcd6c"/>
+  <rect x="27.91" y="13.73" width="3.35" height="1.61" rx="0.81" fill="#ffe3ad"/>
+  <rect x="40.73" y="10.63" width="12.39" height="12.39" rx="2.97" fill="#b8831c"/>
+  <rect x="40.73" y="10.63" width="12.39" height="10.90" rx="2.97" fill="#ffb627"/>
+  <rect x="41.72" y="11.38" width="10.41" height="1.73" rx="0.87" fill="#ffcd6c"/>
+  <rect x="42.84" y="13.73" width="3.35" height="1.61" rx="0.81" fill="#ffe3ad"/>
+  <rect x="10.88" y="25.56" width="12.39" height="12.39" rx="2.97" fill="#b84d42"/>
+  <rect x="10.88" y="25.56" width="12.39" height="10.90" rx="2.97" fill="#ff6b5b"/>
+  <rect x="11.87" y="26.30" width="10.41" height="1.73" rx="0.87" fill="#ff9a8f"/>
+  <rect x="12.99" y="28.65" width="3.35" height="1.61" rx="0.81" fill="#ffc7c1"/>
+  <rect x="25.80" y="25.56" width="12.39" height="12.39" rx="2.97" fill="#b84d42"/>
+  <rect x="25.80" y="25.56" width="12.39" height="10.90" rx="2.97" fill="#ff6b5b"/>
+  <rect x="26.80" y="26.30" width="10.41" height="1.73" rx="0.87" fill="#ff9a8f"/>
+  <rect x="27.91" y="28.65" width="3.35" height="1.61" rx="0.81" fill="#ffc7c1"/>
+  <rect x="10.88" y="40.48" width="12.39" height="12.39" rx="2.97" fill="#218d83"/>
+  <rect x="10.88" y="40.48" width="12.39" height="10.90" rx="2.97" fill="#2ec4b6"/>
+  <rect x="11.87" y="41.23" width="10.41" height="1.73" rx="0.87" fill="#71d7cd"/>
+  <rect x="12.99" y="43.58" width="3.35" height="1.61" rx="0.81" fill="#b0e9e3"/>
+</svg>

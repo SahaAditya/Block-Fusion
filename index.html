@@ -7,7 +7,8 @@
 <meta name="claude:search" content="Block Fusion is a casual block puzzle game: drag three random shapes onto an 8 by 8 board, fill rows and columns to clear them, and chain clears into combos for bonus points. Rounded, glossy candy-coloured blocks sit on a dark board. It plays like a block-placement line-clearing puzzle with levels, coins, an undo, a revive and local high scores.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#26243c">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -80,7 +81,7 @@ main{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:rel
 .sheet h2{margin:0;font:700 32px/1.05 Fredoka,sans-serif;letter-spacing:-.02em;text-align:center}
 .sheet p{margin:0;text-align:center;color:var(--soft);font-weight:700}
 .logo{display:grid;justify-items:center;gap:8px}
-.logo svg{width:120px;height:72px}
+.logo img{width:84px;height:84px;display:block}
 .btn{min-height:50px;border:0;border-radius:16px;font:600 19px Fredoka,sans-serif;background:var(--hole);color:#fff;box-shadow:inset 0 -4px 0 #0003;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
 .btn.go{background:var(--acc)}
 .btn.ad{background:#3a86ff}
@@ -134,7 +135,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
 
 <div class="ov" id="menu">
   <div class="sheet">
-    <div class="logo"><svg viewBox="0 0 120 72" aria-hidden="true"><g id="lg"></g></svg><h2>Block Fusion</h2></div>
+    <div class="logo"><img src="icons/logo-mark.svg" width="84" height="84" alt=""><h2>Block Fusion</h2></div>
     <p>Place shapes. Fill lines. Chain combos.</p>
     <button class="btn go" id="contBtn" hidden>Continue</button>
     <button class="btn go" id="playBtn">Play</button>
@@ -502,9 +503,7 @@ $('resetBtn').onclick = () => {
   b.dataset.armed = 1; b.textContent = 'Tap again to erase scores, coins and XP';
 };
 
-/* ---------- logo + demo board ---------- */
-$('lg').innerHTML = [[0,0,0],[1,0,0],[1,1,4],[2,1,4],[2,2,2],[3,2,2],[3,1,3],[4,2,5],[4,1,5],[5,0,1]].map(([x, y, k]) =>
-  `<rect x="${6 + x * 18}" y="${6 + y * 20}" width="16" height="18" rx="4" fill="${COLORS[k]}"/><rect x="${9 + x * 18}" y="${9 + y * 20}" width="5" height="3" rx="1.5" fill="#fff8"/>`).join('');
+/* ---------- demo board ---------- */
 function demo() {
   st = newRun(); st.live = false;
   const pat = ['........', '..aa....', '.bbacc..', 'dddaccee', 'fdgggge.', 'ffg.bbee', 'fag.bdd.', 'aaggbb..'];
