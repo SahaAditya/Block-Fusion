@@ -1,6 +1,6 @@
-// Block Fusion service worker: offline play + font caching.
+// Block Fusion service worker: offline play (everything, fonts included, is precached).
 // Bump VERSION whenever index.html or other cached files change, so players get the update.
-const VERSION = 'bf-v5';
+const VERSION = 'bf-v6';
 const CORE = [
   './',
   './index.html',
@@ -18,7 +18,6 @@ const CORE = [
   './fonts/nunito-latin.woff2',
   './fonts/nunito-latin-ext.woff2'
 ];
-const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -36,18 +35,6 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-
-  // Google Fonts: cache on first use, serve from cache afterwards.
-  if (FONT_HOSTS.includes(url.hostname)) {
-    e.respondWith(caches.open(VERSION).then(async c => {
-      const hit = await c.match(req);
-      if (hit) return hit;
-      const res = await fetch(req);
-      if (res.ok || res.type === 'opaque') c.put(req, res.clone());
-      return res;
-    }));
-    return;
-  }
 
   if (url.origin !== self.location.origin) return;
 

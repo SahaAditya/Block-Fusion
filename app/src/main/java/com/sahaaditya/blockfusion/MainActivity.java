@@ -94,7 +94,9 @@ public class MainActivity extends ComponentActivity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
                 if (HOST.equals(url.getHost())) return false;
-                // External links open in the browser, never inside the game.
+                // External links open in the browser, never inside the game; only web links are allowed.
+                String scheme = url.getScheme();
+                if (!"https".equals(scheme) && !"http".equals(scheme)) return true;
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, url));
                 } catch (ActivityNotFoundException ignored) { }
