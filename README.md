@@ -49,6 +49,8 @@ Store listing assets are in `branding/` (512 px icon, 1024×500 feature graphic,
 To test a release build on an emulator or phone before uploading: `./gradlew installRelease -PtestRelease` (signs with the debug key, local use only).
 
 ### Release checklist
+Step-by-step Play Console guide with ready-to-paste listing text and form answers: [`store/PLAY_STORE.md`](store/PLAY_STORE.md).
+
 - [x] No placeholder ads (rewarded-ad buttons stay hidden until `Ads.enabled = true`)
 - [x] Fonts bundled; no internet permission; no data collected
 - [x] Privacy policy: `privacy.html`, linked from Settings. Public URL once GitHub Pages is on: `https://sahaaditya.github.io/Block-Fusion/privacy.html`

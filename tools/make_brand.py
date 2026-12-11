@@ -253,7 +253,7 @@ def main():
     sv = Svg(512, 512); mark(sv, 0, 0, 512); sv.save(ICONS / "logo-mark.svg")
     # Google Play: 512x512 full-square icon (Play applies its own rounding)
     both(512, 512, None, lambda cv, k: mark(cv, 0, 0, 512 * k, True), None,
-         [(512, "play-store-icon-512.png")], BRAND, rgb_only=True)
+         [(512, "play-store-icon-512.png")], BRAND)  # Play wants a 32-bit (RGBA) PNG
 
     # Horizontal logo, light and dark backgrounds
     M, pad = 200, 40

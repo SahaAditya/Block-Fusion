@@ -18,3 +18,8 @@ keystore.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# Release outputs (signed bundles)
+/app/release/
+*.aab
+*.apk
