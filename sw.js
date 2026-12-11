@@ -1,6 +1,6 @@
 // Block Fusion service worker: offline play + font caching.
 // Bump VERSION whenever index.html or other cached files change, so players get the update.
-const VERSION = 'bf-v3';
+const VERSION = 'bf-v4';
 const CORE = [
   './',
   './index.html',

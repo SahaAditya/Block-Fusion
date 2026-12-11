@@ -15,15 +15,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-/* VOICE occasion: a relaxing, colourful arcade puzzle
+/* Compatibility floor: Chrome/Android WebView 80+ (avoids newer CSS colour functions and inset).
+   VOICE occasion: a relaxing, colourful arcade puzzle
    IDEA a glossy toy tray of geometric energy blocks
    PICTURE the 8x8 board itself, with candy blocks, glow previews and clear bursts
    COLOUR peach ground / night ink ground, dark board, seven block hues, coral accent
    TYPE Fredoka (display, numbers) + Nunito (UI)
    LAYOUT one screen: HUD on top, square board, three-slot tray, tool row; same stack on phone */
-:root{color-scheme:light dark;--bg:light-dark(#fde3d4,#12111b);--ink:light-dark(#1f1b2e,#f3efff);--soft:light-dark(#6e5f6b,#a9a3c2);--board:light-dark(#26243c,#1d1c2c);--hole:light-dark(#34324f,#28273c);--card:light-dark(#fff6f0,#1c1b29);--line:light-dark(#f0c9b5,#2e2c42);--acc:#ff6b5b;--acc2:#ffb627}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fde3d4;--ink:#1f1b2e;--soft:#6e5f6b;--board:#26243c;--hole:#34324f;--card:#fff6f0;--line:#f0c9b5;--slot:rgba(255,246,240,.7);--scrim:rgba(253,227,212,.55);--rowbg:rgba(240,201,181,.4);--bshadow:#1b1a2b;--acc:#ff6b5b;--acc2:#ffb627}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12111b;--ink:#f3efff;--soft:#a9a3c2;--board:#1d1c2c;--hole:#28273c;--card:#1c1b29;--line:#2e2c42;--slot:rgba(28,27,41,.7);--scrim:rgba(18,17,27,.55);--rowbg:rgba(46,44,66,.4);--bshadow:#141320}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12111b;--ink:#f3efff;--soft:#a9a3c2;--board:#1d1c2c;--hole:#28273c;--card:#1c1b29;--line:#2e2c42;--slot:rgba(28,27,41,.7);--scrim:rgba(18,17,27,.55);--rowbg:rgba(46,44,66,.4);--bshadow:#141320}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -42,16 +43,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lv{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--hole) 0)}
 .lv i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--board);display:grid;place-items:center}
 main{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:relative}
-.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;padding:8px;background:var(--board);border-radius:20px;box-shadow:0 6px 0 color-mix(in srgb,var(--board) 70%,#000),0 18px 40px -18px #0008;touch-action:none;position:relative}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:4px;padding:8px;background:var(--board);border-radius:20px;box-shadow:0 6px 0 var(--bshadow),0 18px 40px -18px #0008;touch-action:none;position:relative}
 .cell{aspect-ratio:1;border-radius:7px;background:var(--hole);position:relative}
 .blk,.cell.f{background:var(--c);box-shadow:inset 0 3px 0 #ffffff70,inset 0 -4px 0 #00000038,0 1px 0 #0003}
 .blk::after,.cell.f::after{content:"";position:absolute;left:18%;top:14%;width:28%;height:18%;border-radius:4px;background:#ffffff55}
-.cell.pv{background:color-mix(in srgb,var(--c) 45%,var(--hole))}
+.cell.pv{background:var(--c);opacity:.45}
 .cell.hl{box-shadow:0 0 0 2px #fff9,0 0 14px 2px var(--c,#fff)}
-.cell.clr::before{content:"";position:absolute;inset:0;border-radius:7px;background:var(--o);animation:burst .42s ease-out forwards;z-index:2}
+.cell.clr::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:7px;background:var(--o);animation:burst .42s ease-out forwards;z-index:2}
 @keyframes burst{0%{transform:scale(1);opacity:1;filter:brightness(1.6)}100%{transform:scale(.2) rotate(35deg);opacity:0}}
 .tray{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:clamp(92px,17vh,126px);touch-action:none}
-.slot{border-radius:18px;background:color-mix(in srgb,var(--card) 70%,transparent);display:grid;place-items:center;position:relative;cursor:grab}
+.slot{border-radius:18px;background:var(--slot);display:grid;place-items:center;position:relative;cursor:grab}
 .slot.no .pc{opacity:.3;filter:grayscale(.8)}
 .slot.up .pc{visibility:hidden}
 .pc{position:relative}
@@ -75,7 +76,7 @@ main{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:rel
 .pop div{font:700 clamp(28px,8vw,40px)/1.05 Fredoka,sans-serif;color:#fff;-webkit-text-stroke:6px var(--board);paint-order:stroke;animation:rise 1s ease-out forwards}
 .pop div+div{font-size:20px;color:var(--acc2);animation-delay:.05s}
 @keyframes rise{0%{transform:translateY(10px) scale(.7);opacity:0}20%{transform:none;opacity:1}75%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
-.ov{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:40}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;z-index:40}
 .ov[hidden]{display:none}
 .sheet{width:min(100%,380px);background:var(--card);border-radius:24px;padding:22px;box-shadow:0 8px 0 var(--line),0 30px 60px -20px #0007;display:grid;gap:12px;max-height:100%;overflow:auto}
 .sheet h2{margin:0;font:700 32px/1.05 Fredoka,sans-serif;letter-spacing:-.02em;text-align:center}
@@ -92,7 +93,7 @@ main{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:rel
 .soon small{font:700 12px Nunito,sans-serif;opacity:.75}
 .big{font:700 64px/1 Fredoka,sans-serif;text-align:center;letter-spacing:-.02em}
 .rows{display:grid;gap:6px}
-.row{display:flex;justify-content:space-between;font-weight:800;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 40%,transparent)}
+.row{display:flex;justify-content:space-between;font-weight:800;padding:8px 12px;border-radius:12px;background:var(--rowbg)}
 .row b{font-family:Fredoka,sans-serif;font-weight:600;white-space:nowrap}
 .new{background:var(--acc2);color:#3a2500;border-radius:999px;padding:2px 10px;font-size:13px;justify-self:center;font-weight:800}
 label.set{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:10px;font-weight:800;min-height:44px}
@@ -212,7 +213,7 @@ const SHAPES = ['x','xx','x/x','xxx','x/x/x','xxxx','x/x/x/x','xxxxx','x/x/x/x/x
 /* ---------- save ---------- */
 const DEF = { best: 0, xp: 0, coins: 0, games: 0, tut: 0, run: null, set: { music: .35, sfx: .8, vib: true, theme: 'system', lang: 'en' } };
 let save, st;
-const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? { ...DEF, ...v, set: { ...DEF.set, ...v.set } } : structuredClone(DEF); } catch { return structuredClone(DEF); } };
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? { ...DEF, ...v, set: { ...DEF.set, ...v.set } } : JSON.parse(JSON.stringify(DEF)); } catch { return JSON.parse(JSON.stringify(DEF)); } };
 const persist = () => { save.run = st && !st.over && st.live ? st : null; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 
 /* ---------- ads (architecture; mock provider) ---------- */
@@ -513,7 +514,7 @@ $('setBtn').onclick = () => { syncSet(); show('menu', false); show('settings'); 
 $('setBack').onclick = () => { show('settings', false); openMenu(); };
 $('resetBtn').onclick = () => {
   const b = $('resetBtn');
-  if (b.dataset.armed) { const set = save.set; save = structuredClone(DEF); save.set = set; st = newRun(); demo(); persist(); b.textContent = 'Progress reset'; delete b.dataset.armed; return; }
+  if (b.dataset.armed) { const set = save.set; save = JSON.parse(JSON.stringify(DEF)); save.set = set; st = newRun(); demo(); persist(); b.textContent = 'Progress reset'; delete b.dataset.armed; return; }
   b.dataset.armed = 1; b.textContent = 'Tap again to erase scores, coins and XP';
 };
 
