@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Fonts (and later ads/leaderboards) load when online; the game itself works offline. -->
-    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- No INTERNET permission: everything, fonts included, is bundled. Add it back when wiring in ads/leaderboards. -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application

@@ -35,14 +35,29 @@ Debug builds can be inspected from desktop Chrome at `chrome://inspect`.
 | `window.bfBack()` (JS) | Back button: closes menus / pauses; on the main menu it exits |
 | `app/src/main/res/mipmap-*` | Launcher icons (adaptive, round, themed) from `tools/make_brand.py` |
 
-Package: `com.sahaaditya.blockfusion`. Min Android 7.0 (API 24), target API 37.
+Package: `com.sahaaditya.blockfusion`. Min Android 7.0 (API 24), target API 37. Works on Android System WebView / Chrome 80 and newer.
+
+Permissions: **vibration only**. There is no internet permission: the game, its fonts and the privacy policy are all bundled in the app.
 
 ### Release to Google Play
 1. Bump `versionCode` (and `versionName`) in `app/build.gradle.kts`.
 2. **Build → Generate Signed App Bundle or APK → Android App Bundle**, create a keystore the first time, and finish. The `.aab` lands in `app/release/`.
 3. Upload it in the Google Play Console. **Back up the keystore and passwords**: every update must be signed with it. Keystores are git-ignored on purpose.
 
-Store listing assets are in `branding/` (512 px icon, 1024×500 feature graphic).
+Store listing assets are in `branding/` (512 px icon, 1024×500 feature graphic, phone screenshots in `branding/screenshots/`).
+
+To test a release build on an emulator or phone before uploading: `./gradlew installRelease -PtestRelease` (signs with the debug key, local use only).
+
+### Release checklist
+- [x] No placeholder ads (rewarded-ad buttons stay hidden until `Ads.enabled = true`)
+- [x] Fonts bundled; no internet permission; no data collected
+- [x] Privacy policy: `privacy.html`, linked from Settings. Public URL once GitHub Pages is on: `https://sahaaditya.github.io/Block-Fusion/privacy.html`
+- [x] Release build (R8-shrunk) tested on an emulator
+- [x] Phone screenshots (1080×1920) in `branding/screenshots/`
+- [ ] Test on Android 7 and 11 emulators, and on a real phone
+- [ ] Play Console: developer account, store listing, content rating, target audience, Data safety ("no data collected")
+- [ ] Closed test with at least 12 testers for 14 days (required for new personal developer accounts)
+- [ ] Signed App Bundle uploaded; keystore backed up
 
 ## Install as an app
 
@@ -80,6 +95,7 @@ The logo is an **F** assembled from three game pieces on a 3×3 board, with a sp
 | `branding/logo-horizontal-dark.svg/.png` | Logo for dark backgrounds |
 | `branding/play-store-icon-512.png` | Google Play app icon (512×512) |
 | `branding/play-feature-graphic-1024x500.png` | Google Play feature graphic |
+| `branding/screenshots/` | Google Play phone screenshots (1080×1920) |
 | `icons/` | PWA icons, maskable icon, Apple touch icon, favicons |
 
 Colours: board `#26243c`, coral `#ff6b5b`, amber `#ffb627`, teal `#2ec4b6`, blue `#3a86ff`, pink `#ff5d8f`, violet `#8a5cf6`, spark `#ffe98a`.
@@ -119,13 +135,14 @@ Also included: a skippable 3-step tutorial, Undo (3 per run), XP levels, Fusion 
 
 ## Wiring a real ad SDK
 
-Replace the mock by setting a provider in `index.html`:
+Ads are switched off in the current release: the rewarded-ad buttons are hidden while `Ads.enabled` is `false`. To turn them on, set a provider in `index.html` and enable it. For the Android app, also add the AdMob SDK, the `INTERNET` permission back to `AndroidManifest.xml`, and update `privacy.html` and the Play Data safety form.
 
 ```js
 Ads.provider = {
   showRewarded: placement => /* resolve true when reward is earned */ Promise.resolve(true),
   showInterstitial: () => Promise.resolve()
 };
+Ads.enabled = true;
 Ads.interstitials = true; // optional; capped to every 3rd game and 3 minutes apart
 ```
 
@@ -135,4 +152,4 @@ Daily challenges, leaderboard, shop and boosters (Hammer, Shuffle, Clear Line, B
 
 ## Credits
 
-Game concept, design and development: Aditya K. All graphics, sound and music are generated in code; fonts are Fredoka and Nunito (SIL Open Font License) via Google Fonts.
+Game concept, design and development: Aditya K. All graphics, sound and music are generated in code; fonts are Fredoka and Nunito, bundled in `fonts/` under the SIL Open Font License (license texts included there).

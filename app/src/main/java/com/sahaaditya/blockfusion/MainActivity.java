@@ -112,6 +112,11 @@ public class MainActivity extends ComponentActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                String url = web.getUrl();
+                if (web.canGoBack() && url != null && !url.equals(START_URL)) {
+                    web.goBack(); // e.g. privacy policy page -> back to the game
+                    return;
+                }
                 web.evaluateJavascript("(window.bfBack && window.bfBack()) ? 1 : 0", handled -> {
                     if (!"1".equals(handled)) {
                         setEnabled(false);

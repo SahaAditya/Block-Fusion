@@ -1,6 +1,6 @@
 // Block Fusion service worker: offline play + font caching.
 // Bump VERSION whenever index.html or other cached files change, so players get the update.
-const VERSION = 'bf-v4';
+const VERSION = 'bf-v5';
 const CORE = [
   './',
   './index.html',
@@ -11,7 +11,12 @@ const CORE = [
   './icons/apple-touch-icon.png',
   './icons/logo-mark.svg',
   './icons/favicon.svg',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './privacy.html',
+  './fonts/fredoka-latin.woff2',
+  './fonts/fredoka-latin-ext.woff2',
+  './fonts/nunito-latin.woff2',
+  './fonts/nunito-latin-ext.woff2'
 ];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

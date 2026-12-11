@@ -21,6 +21,9 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // For local testing only: ./gradlew installRelease -PtestRelease signs with the debug key.
+            // Real releases are signed via Build > Generate Signed App Bundle.
+            if (project.hasProperty("testRelease")) signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -61,7 +64,7 @@ abstract class CopyWebAssets @Inject constructor(private val fs: FileSystemOpera
     }
 
     companion object {
-        val WEB_FILES = listOf("index.html", "icons/**")
+        val WEB_FILES = listOf("index.html", "privacy.html", "icons/**", "fonts/*.woff2")
     }
 }
 
