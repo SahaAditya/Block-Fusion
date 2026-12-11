@@ -148,6 +148,17 @@ Ads.enabled = true;
 Ads.interstitials = true; // optional; capped to every 3rd game and 3 minutes apart
 ```
 
+### Protecting ad revenue (do this in the same update that adds ads)
+
+The game logic is plain HTML/JS, so any client-side "did you watch the ad?" check can be stripped by someone repackaging the APK. Don't rely on the game code to enforce rewards. Instead:
+
+- **Play App Signing** (on by default): a modded APK has a different signature and cannot update through Play or masquerade as the real app.
+- **Play Integrity API**: at runtime, ask Google whether this is the genuine, Play-installed build on an untampered device. If not, withhold rewards. This is Google's official, free anti-tamper tool — add it when ads go in, not before.
+- **Server-side reward verification**: verify ad completion on a server (AdMob SSV) before granting coins/revive. A local-only "ad watched → reward" is always forgeable.
+- **R8/ProGuard** (already enabled for release): obfuscates the Java wrapper, raising the effort to tamper.
+
+There is nothing to protect yet: V1 ships with no ads, so a "mod" would just be the same free game.
+
 ## Roadmap (from the GDD)
 
 Daily challenges, leaderboard, shop and boosters (Hammer, Shuffle, Clear Line, Bomb), merging mechanics, obstacles, achievements, cloud save, more board sizes, seasonal events, analytics. Menu entries for these are present and marked "Soon".
