@@ -268,7 +268,7 @@ function music(on) {
     beat++;
   }, 420);
 }
-const buzz = ms => { if (save.set.vib) try { navigator.vibrate?.(ms); } catch {} };
+const buzz = ms => { if (!save.set.vib) return; try { if (window.BFNative) BFNative.vibrate(JSON.stringify(ms)); else navigator.vibrate?.(ms); } catch {} };
 
 /* ---------- game state ---------- */
 const empty = () => Array(N * N).fill(0);
@@ -481,7 +481,21 @@ $('menuBtn').onclick = () => { show('pause', false); openMenu(); };
 $('playBtn').onclick = () => startGame(false);
 $('contBtn').onclick = () => startGame(true);
 function openMenu() { music(false); $('contBtn').hidden = !save.run; $('playBtn').textContent = save.run ? 'New game' : 'Play'; show('menu'); $('tip').hidden = true; }
-document.addEventListener('visibilitychange', () => { if (document.hidden && st && !st.over && $('menu').hidden && $('over').hidden) { show('pause'); music(false); } });
+const playing = () => st && st.live && !st.over && $('menu').hidden && $('over').hidden && $('settings').hidden;
+const autoPause = () => { if (playing() && $('pause').hidden) { syncSet(); show('pause'); } music(false); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) autoPause(); });
+
+/* ---------- native app hooks (Android: window.BFNative) ---------- */
+window.bfAppPause = autoPause;
+// Back button. Returns true when the game handled it, false to let the app close.
+window.bfBack = () => {
+  if (!$('adOv').hidden) return true;
+  if (!$('settings').hidden) { show('settings', false); openMenu(); return true; }
+  if (!$('pause').hidden) { show('pause', false); music(true); return true; }
+  if (!$('over').hidden) { show('over', false); openMenu(); return true; }
+  if (playing()) { autoPause(); return true; }
+  return false;
+};
 
 /* ---------- settings ---------- */
 function applyTheme() { const t = save.set.theme; if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t; }
@@ -524,7 +538,7 @@ window.claude?.hot?.snapshot?.(() => ({ save, st }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 
 /* ---------- offline / installable app ---------- */
-try { if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
+try { if (!window.BFNative && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
 }
 </script>
 </body>

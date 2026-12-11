@@ -15,6 +15,35 @@ This is the **Version 1 prototype** from the game design document — the core p
 
 Open `index.html` in any modern browser (desktop or mobile). No build step, no server, no internet needed (fonts fall back gracefully offline). Offline caching and installing need it served over http(s), for example GitHub Pages (below) or `npx serve` locally.
 
+## Android app (Android Studio)
+
+This repo is also an Android Studio project. The app is a small native Android shell (Java, `app/`) that runs the same `index.html` full screen, offline, with real vibration and the Back button wired in. There is one copy of the game: edit `index.html` at the repo root and both the web version and the app update.
+
+### Run it
+1. **File → Open** the repo folder in Android Studio and let Gradle sync. If it asks to install SDK parts, accept.
+2. Pick an emulator or a phone (with USB debugging on) and press **▶ Run**.
+3. After changing `index.html`, press **▶ Run** again. The build copies the game into the app automatically (`copyWebAssets` task in `app/build.gradle.kts`).
+
+Debug builds can be inspected from desktop Chrome at `chrome://inspect`.
+
+### How it fits together
+
+| Piece | What it does |
+| --- | --- |
+| `app/src/main/java/.../MainActivity.java` | Full-screen WebView, serves the game from `https://appassets.androidplatform.net` so saves persist; hides system bars; avoids camera cutouts; pauses when the app goes to the background |
+| `window.BFNative` (Java ↔ JS bridge) | `vibrate()` for haptics; the game calls it when present |
+| `window.bfBack()` (JS) | Back button: closes menus / pauses; on the main menu it exits |
+| `app/src/main/res/mipmap-*` | Launcher icons (adaptive, round, themed) from `tools/make_brand.py` |
+
+Package: `com.sahaaditya.blockfusion`. Min Android 7.0 (API 24), target API 37.
+
+### Release to Google Play
+1. Bump `versionCode` (and `versionName`) in `app/build.gradle.kts`.
+2. **Build → Generate Signed App Bundle or APK → Android App Bundle**, create a keystore the first time, and finish. The `.aab` lands in `app/release/`.
+3. Upload it in the Google Play Console. **Back up the keystore and passwords**: every update must be signed with it. Keystores are git-ignored on purpose.
+
+Store listing assets are in `branding/` (512 px icon, 1024×500 feature graphic).
+
 ## Install as an app
 
 Block Fusion is a PWA (Progressive Web App): it installs to the home screen, opens full screen, and plays offline.
@@ -28,7 +57,7 @@ Repo **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`
 - **iPhone (Safari):** open the link → **Share → Add to Home Screen**.
 - **Desktop (Chrome/Edge):** click the install icon in the address bar.
 
-### 3. Publish to Google Play (no Android Studio)
+### 3. Publish to Google Play without Android Studio (alternative)
 1. Go to [pwabuilder.com](https://www.pwabuilder.com), paste the GitHub Pages link, and click **Start**.
 2. Choose **Package for stores → Android → Generate package**. Use package ID `com.sahaaditya.blockfusion`.
 3. Download the zip. It contains the `.aab` to upload, a **signing key** and `assetlinks.json`.

@@ -124,24 +124,55 @@ HOLES = [(1, 2), (2, 1)]
 SPARK_AT = (2, 2)
 
 
-def mark(cv, x, y, s, full_bleed=False):
-    if full_bleed:
+def mark(cv, x, y, s, full_bleed=False, shape=None, area_frac=None, mono=None):
+    """shape: 'tile' (rounded square), 'square' (full bleed), 'circle', or 'none' (transparent).
+    mono: draw flat in this one colour (Android themed icon)."""
+    shape = shape or ("square" if full_bleed else "tile")
+    if shape == "square":
         cv.rrect(x, y, s, s, 0, BOARD)
-        area = s * 0.56  # inside Android's maskable safe zone
-    else:
+    elif shape == "tile":
         cv.rrect(x, y, s, s, s * 0.225, BOARD)
-        area = s * 0.66
+    elif shape == "circle":
+        cv.rrect(x, y, s, s, s / 2, BOARD)
+    area = s * (area_frac or (0.56 if shape in ("square", "circle") else 0.66))  # 0.56: maskable safe zone
     gap = area * 0.06
     c = (area - 2 * gap) / 3
     ox = x + (s - area) / 2
     oy = y + (s - area) / 2 - c * 0.02
     pos = lambda r, k: (ox + k * (c + gap), oy + r * (c + gap))
+    if mono:
+        for r, k, _ in MARK:
+            px, py = pos(r, k); cv.rrect(px, py, c, c, c * 0.24, mono)
+        px, py = pos(*SPARK_AT)
+        import math
+        R, cx, cy = c * 0.46, px + c / 2, py + c / 2
+        cv.poly([(cx + (R * 0.95 if i % 2 == 0 else R * 0.26) * math.cos(math.pi / 4 * i - math.pi / 2),
+                  cy + (R * 0.95 if i % 2 == 0 else R * 0.26) * math.sin(math.pi / 4 * i - math.pi / 2))
+                 for i in range(8)], mono)
+        return
     for r, k in HOLES:
         px, py = pos(r, k); cv.rrect(px, py, c, c, c * 0.24, HOLE)
     px, py = pos(*SPARK_AT); cv.rrect(px, py, c, c, c * 0.24, HOLE)
     spark(cv, px + c / 2, py + c / 2, c * 0.46, HOLE)
     for r, k, col in MARK:
         px, py = pos(r, k); block(cv, px, py, c, col)
+
+
+ANDROID_RES = ROOT / "app" / "src" / "main" / "res"
+DENSITIES = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
+
+
+def android_icons():
+    """Launcher icons for the Android app: legacy PNGs (API 24-25) and adaptive-icon layers."""
+    for name, k in DENSITIES.items():
+        d = ANDROID_RES / f"mipmap-{name}"
+        d.mkdir(parents=True, exist_ok=True)
+        for fname, shape in (("ic_launcher.png", "tile"), ("ic_launcher_round.png", "circle")):
+            px = round(48 * k)
+            cv = Png(px, px); mark(cv, 0, 0, px, shape=shape); cv.save(d / fname)
+        fg = round(108 * k)  # adaptive layers are 108dp; the launcher shows the central ~72dp
+        cv = Png(fg, fg); mark(cv, 0, 0, fg, shape="none", area_frac=0.44); cv.save(d / "ic_launcher_foreground.png")
+        cv = Png(fg, fg); mark(cv, 0, 0, fg, shape="none", area_frac=0.44, mono="#ffffff"); cv.save(d / "ic_launcher_monochrome.png")
 
 
 # Block lettering, 5 rows tall.
@@ -249,6 +280,8 @@ def main():
     both(1024, 500, BOARD, feature, "play-feature-graphic", [(1024, "play-feature-graphic-1024x500.png")],
          rgb_only=True)
 
+    if (ROOT / "app").exists():
+        android_icons()
     print("Wrote", sorted(p.name for p in ICONS.iterdir()), sorted(p.name for p in BRAND.iterdir()))
 
 
