@@ -110,6 +110,44 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
 .adbox{aspect-ratio:16/10;border-radius:16px;background:linear-gradient(135deg,#3a86ff,#2ec4b6);display:grid;place-items:center;color:#fff;font:600 22px Fredoka,sans-serif;text-align:center;padding:12px}
 .note{font-size:13px;color:var(--soft);text-align:center}
 @media (prefers-reduced-motion:reduce){.cell.clr::before,.pop div{animation-duration:.01s}.tg::after{transition:none}}
+/* ---- board themes (shop B): self-contained palettes, override light/dark ---- */
+:root[data-board=midnight]{--bg:#16213e;--ink:#eaf0ff;--soft:#9fb0d0;--board:#0d1b2a;--hole:#1b2a41;--card:#1e2b4a;--line:#2b3b5e;--slot:rgba(30,43,74,.7);--scrim:rgba(22,33,62,.6);--rowbg:rgba(43,59,94,.4);--bshadow:#081019}
+:root[data-board=candy]{--bg:#ffe3ef;--ink:#3a1326;--soft:#8a5a70;--board:#5a2a46;--hole:#6e3557;--card:#fff0f6;--line:#f3c9db;--slot:rgba(255,240,246,.7);--scrim:rgba(255,227,239,.55);--rowbg:rgba(243,201,219,.4);--bshadow:#3a142a}
+:root[data-board=forest]{--bg:#dff0dd;--ink:#12280f;--soft:#4f6b4a;--board:#17341f;--hole:#224a2c;--card:#f0f8ee;--line:#c7e0c0;--slot:rgba(240,248,238,.7);--scrim:rgba(223,240,221,.55);--rowbg:rgba(199,224,192,.4);--bshadow:#0b1f0f}
+/* ---- block skins (shop C) ---- */
+:root[data-skin=flat] .blk,:root[data-skin=flat] .cell.f{box-shadow:none}
+:root[data-skin=flat] .blk::after,:root[data-skin=flat] .cell.f::after{display:none}
+:root[data-skin=neon] .blk,:root[data-skin=neon] .cell.f{background:#15121f;box-shadow:inset 0 0 0 2px var(--c),0 0 8px var(--c)}
+:root[data-skin=neon] .blk::after,:root[data-skin=neon] .cell.f::after{display:none}
+:root[data-skin=wooden] .blk,:root[data-skin=wooden] .cell.f{box-shadow:inset 0 3px 0 #ffffff40,inset 0 -5px 0 #00000045,inset 0 0 0 1px #0000002e}
+:root[data-skin=wooden] .blk::after,:root[data-skin=wooden] .cell.f::after{background:#ffffff33;height:12%;top:20%}
+/* ---- boosters row (shop A, in-game) ---- */
+.boosters{width:100%;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.boost{height:40px;border:0;border-radius:12px;background:var(--card);box-shadow:0 2px 0 var(--line);padding:0 12px;display:flex;align-items:center;gap:6px;font:800 14px Nunito,sans-serif}
+.boost:disabled{opacity:.4}
+.boost small{background:var(--acc);color:#fff;border-radius:999px;padding:1px 6px;font-size:12px}
+.boost.aim{outline:3px solid var(--acc);outline-offset:1px}
+.aimhint{width:100%;background:var(--acc);color:#fff;border-radius:14px;padding:8px 10px 8px 14px;display:flex;gap:8px;align-items:center;font-weight:800;font-size:15px}
+.aimhint span{flex:1}
+.aimhint button{border:0;background:#ffffff33;color:#fff;border-radius:10px;min-height:34px;padding:0 12px;font-weight:800}
+/* ---- shop ---- */
+.shophead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shophead h2{margin:0}
+.shopsec{font:700 16px Fredoka,sans-serif;text-align:left;margin:8px 0 -2px}
+.shopgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.item{background:var(--rowbg);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.item h4{margin:0;font:600 16px Fredoka,sans-serif}
+.item p{margin:0;font-size:12px;color:var(--soft);text-align:left;flex:1}
+.sw{display:flex;gap:4px;height:22px;align-items:center}
+.sw span{width:20px;height:20px;border-radius:5px;box-shadow:inset 0 2px 0 #ffffff55,inset 0 -2px 0 #0003}
+.sw[data-skin=flat] span{box-shadow:none}
+.sw[data-skin=neon] span{background:#15121f!important;box-shadow:inset 0 0 0 2px var(--c),0 0 6px var(--c)}
+.sw[data-skin=wooden] span{box-shadow:inset 0 2px 0 #ffffff40,inset 0 -3px 0 #00000045,inset 0 0 0 1px #0000002e}
+.buy{margin-top:2px;min-height:38px;border:0;border-radius:11px;background:var(--acc);color:#fff;font:700 14px Fredoka,sans-serif;display:flex;align-items:center;justify-content:center;gap:5px}
+.buy:disabled{opacity:.45;cursor:default}
+.buy.own{background:var(--hole)}
+.buy.eq{background:var(--acc2);color:#3a2500}
+.buy .coin{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -128,6 +166,8 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
     <div class="pop" id="pop"></div>
   </main>
   <div class="tray" id="tray"></div>
+  <div class="aimhint" id="aimhint" hidden><span>Tap a block to use <b id="aimName"></b></span><button id="aimCancel">Cancel</button></div>
+  <div class="boosters" id="boosters" hidden></div>
   <div class="tools">
     <button class="chip" id="undoBtn" aria-label="Undo last placement"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3 2 8l5 5M2.5 8H11a5 5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -2)"/></svg>Undo <small id="undoN">3</small></button>
     <div class="combo" id="combo"><span id="comboTxt">Combo x2</span><i></i><i></i><i></i></div>
@@ -139,8 +179,10 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
   <div class="sheet">
     <div class="logo"><img src="icons/logo-mark.svg" width="84" height="84" alt=""><h2>Block Fusion</h2></div>
     <p>Place shapes. Fill lines. Chain combos.</p>
+    <label class="set" id="hsRow" hidden style="grid-template-columns:minmax(0,1fr) auto"><span id="hsLbl">Head start</span><button class="tg" id="hsTg" aria-label="Use head start"></button></label>
     <button class="btn go" id="contBtn" hidden>Continue</button>
     <button class="btn go" id="playBtn">Play</button>
+    <button class="btn lite" id="shopBtn">Shop</button>
     <button class="btn lite" id="setBtn">Settings</button>
   </div>
 </div>
@@ -187,6 +229,21 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px
   </div>
 </div>
 
+<div class="ov" id="shop" hidden>
+  <div class="sheet">
+    <div class="shophead"><h2>Shop</h2><div class="pill" title="Fusion Coins"><span class="coin"></span><span id="shopCoins">0</span></div></div>
+    <div class="shopsec">Boosters</div>
+    <div class="shopgrid" id="shopBoosters"></div>
+    <div class="shopsec">Board themes</div>
+    <div class="shopgrid" id="shopThemes"></div>
+    <div class="shopsec">Block skins</div>
+    <div class="shopgrid" id="shopSkins"></div>
+    <div class="shopsec">Utility</div>
+    <div class="shopgrid" id="shopUtility"></div>
+    <button class="btn go" id="shopBack">Done</button>
+  </div>
+</div>
+
 <div class="ov" id="adOv" hidden>
   <div class="sheet">
     <div class="adbox" id="adBox">Sample rewarded ad</div>
@@ -207,10 +264,47 @@ const SHAPES = ['x','xx','x/x','xxx','x/x/x','xxxx','x/x/x/x','xxxxx','x/x/x/x/x
   'xxx/x../x..','xxx/..x/..x','x../x../xxx','..x/..x/xxx'].map(parse);
 
 /* ---------- save ---------- */
-const DEF = { best: 0, xp: 0, coins: 0, games: 0, tut: 0, run: null, set: { music: .35, sfx: .8, vib: true, theme: 'system', lang: 'en' } };
+const DEF = { best: 0, xp: 0, coins: 0, games: 0, tut: 0, run: null,
+  set: { music: .35, sfx: .8, vib: true, theme: 'system', lang: 'en' },
+  shop: { themes: ['classic'], skins: ['glossy'], theme: 'classic', skin: 'glossy', boosters: { shuffle: 0, undo: 0, hammer: 0, clear: 0, bomb: 0 }, doubler: false, heads: 0 } };
 let save, st;
-const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? { ...DEF, ...v, set: { ...DEF.set, ...v.set } } : JSON.parse(JSON.stringify(DEF)); } catch { return JSON.parse(JSON.stringify(DEF)); } };
+const clone = o => JSON.parse(JSON.stringify(o));
+function mergeShop(s) {
+  s = s || {};
+  const themes = [...new Set(['classic', ...(s.themes || [])])], skins = [...new Set(['glossy', ...(s.skins || [])])];
+  const theme = themes.includes(s.theme) ? s.theme : 'classic', skin = skins.includes(s.skin) ? s.skin : 'glossy';
+  return { ...DEF.shop, ...s, themes, skins, theme, skin, boosters: { ...DEF.shop.boosters, ...(s.boosters || {}) }, doubler: !!s.doubler, heads: s.heads | 0 };
+}
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? { ...DEF, ...v, set: { ...DEF.set, ...v.set }, shop: mergeShop(v.shop) } : clone(DEF); } catch { return clone(DEF); } };
 const persist = () => { save.run = st && !st.over && st.live ? st : null; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
+
+/* ---------- shop ---------- */
+const SHOP = {
+  boosters: [
+    { id: 'shuffle', name: 'Shuffle', qty: 5, cost: 300, desc: 'New tray shapes' },
+    { id: 'undo', name: 'Undo', qty: 5, cost: 250, desc: 'Extra undos' },
+    { id: 'hammer', name: 'Hammer', qty: 3, cost: 400, desc: 'Remove one block' },
+    { id: 'clear', name: 'Clear line', qty: 3, cost: 500, desc: 'Wipe a row and column' },
+    { id: 'bomb', name: 'Bomb', qty: 3, cost: 600, desc: 'Clear a 3×3 area' }
+  ],
+  themes: [
+    { id: 'classic', name: 'Classic', cost: 0, sw: ['#fde3d4', '#26243c'] },
+    { id: 'midnight', name: 'Midnight', cost: 800, sw: ['#16213e', '#0d1b2a'] },
+    { id: 'candy', name: 'Candy', cost: 800, sw: ['#ffe3ef', '#5a2a46'] },
+    { id: 'forest', name: 'Forest', cost: 1000, sw: ['#dff0dd', '#17341f'] }
+  ],
+  skins: [
+    { id: 'glossy', name: 'Glossy', cost: 0 },
+    { id: 'flat', name: 'Flat', cost: 600 },
+    { id: 'neon', name: 'Neon', cost: 1200 },
+    { id: 'wooden', name: 'Wooden', cost: 1200 }
+  ],
+  utility: [
+    { id: 'doubler', name: 'Coin doubler', cost: 2500, desc: 'All coin earnings ×2, forever' },
+    { id: 'headstart', name: 'Head start', cost: 150, qty: 1, desc: 'Begin a run at +500 score' }
+  ]
+};
+function applyCosmetics() { document.documentElement.dataset.board = save.shop.theme; document.documentElement.dataset.skin = save.shop.skin; }
 
 /* ---------- ads (architecture; mock provider) ---------- */
 const Ads = {
@@ -270,6 +364,7 @@ const buzz = ms => { if (!save.set.vib) return; try { if (window.BFNative) BFNat
 
 /* ---------- game state ---------- */
 const empty = () => Array(N * N).fill(0);
+const snap = () => { st.last = JSON.stringify({ board: st.board, tray: st.tray, score: st.score, streak: st.streak, miss: st.miss }); };
 const newRun = () => ({ live: true, board: empty(), tray: [], score: 0, streak: 0, miss: 0, undo: 3, revived: false, last: null, over: false, startBest: save.best });
 const fits = (sh, r, c, b = st.board) => sh.every(([y, x]) => r + y >= 0 && r + y < N && c + x >= 0 && c + x < N && !b[(r + y) * N + c + x]);
 const canFit = (sh, b = st.board) => { for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (fits(sh, r, c, b)) return true; return false; };
@@ -344,7 +439,16 @@ function renderHud() {
   [...cb.querySelectorAll('i')].forEach((d, k) => d.classList.toggle('off', k >= 3 - st.miss));
 }
 function level(xp) { let l = 1, n = 150; while (xp >= n) { xp -= n; l++; n = Math.round(n * 1.15); } return { l, cur: xp, n }; }
-const render = () => { renderBoard(); renderTray(); renderHud(); };
+function renderBoosters() {
+  const el = $('boosters'); const live = st && st.live && !st.over;
+  if (!live) { el.hidden = true; return; }
+  const b = save.shop.boosters;
+  const html = SHOP.boosters.filter(d => b[d.id] > 0).map(d => `<button class="boost${aim === d.id ? ' aim' : ''}" data-b="${d.id}">${d.name} <small>${b[d.id]}</small></button>`).join('');
+  el.innerHTML = html; el.hidden = !html;
+  if (!b[aim]) { aim = null; }
+  $('aimhint').hidden = !aim;
+}
+const render = () => { renderBoard(); renderTray(); renderHud(); renderBoosters(); };
 
 /* ---------- tutorial ---------- */
 const TIPS = ['Drag a shape from the tray onto the board.', 'Fill a whole row or column to clear it.', 'Clear again within 3 placements to build a combo.'];
@@ -359,7 +463,7 @@ function pop(lines) {
 }
 function place(i, r, c) {
   const p = st.tray[i], sh = SHAPES[p.s];
-  st.last = JSON.stringify({ board: st.board, tray: st.tray, score: st.score, streak: st.streak, miss: st.miss });
+  snap();
   sh.forEach(([y, x]) => st.board[(r + y) * N + c + x] = p.c + 1);
   st.tray[i] = null; st.score += sh.length;
   const { rows, cols } = fullLines(st.board), L = rows.length + cols.length;
@@ -390,6 +494,39 @@ $('undoBtn').onclick = () => {
   Object.assign(st, JSON.parse(st.last)); st.last = null; st.undo--; SFX.pick(); render(); persist();
 };
 
+/* ---------- boosters (shop A, in-game) ---------- */
+let aim = null;
+const AIMNAMES = { hammer: 'Hammer', clear: 'Clear line', bomb: 'Bomb' };
+function cancelAim() { aim = null; render(); }
+$('aimCancel').onclick = cancelAim;
+$('boosters').onclick = e => {
+  const btn = e.target.closest('.boost'); if (!btn || !st || st.over) return;
+  useBooster(btn.dataset.b);
+};
+function useBooster(id) {
+  const b = save.shop.boosters; if (!b[id] || st.over) return;
+  if (aim === id) { cancelAim(); return; }
+  if (id === 'shuffle') {
+    snap(); refill(); b.shuffle--; aim = null; SFX.pick(); buzz(10); render(); persist();
+    if (!anyMove()) setTimeout(gameOver, 300);
+  } else if (id === 'undo') {
+    b.undo--; st.undo++; aim = null; SFX.pick(); render(); persist();
+  } else {
+    aim = id; $('aimName').textContent = AIMNAMES[id]; render();
+  }
+}
+boardEl.addEventListener('pointerdown', e => {
+  if (!aim || !st || st.over) return;
+  const cell = e.target.closest('.cell'); if (!cell) return;
+  e.preventDefault();
+  const i = +cell.dataset.i, r = (i / N) | 0, c = i % N, b = save.shop.boosters, id = aim;
+  if (id === 'hammer') { if (!st.board[i]) { SFX.bad(); return; } snap(); st.board[i] = 0; }
+  else if (id === 'clear') { snap(); for (let x = 0; x < N; x++) st.board[r * N + x] = 0; for (let y = 0; y < N; y++) st.board[y * N + c] = 0; }
+  else if (id === 'bomb') { snap(); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const rr = r + dy, cc = c + dx; if (rr >= 0 && rr < N && cc >= 0 && cc < N) st.board[rr * N + cc] = 0; } }
+  b[id]--; aim = null; SFX.clear(1, 1); buzz(20); render(); persist();
+  if (!anyMove()) setTimeout(gameOver, 300);
+});
+
 /* ---------- drag & drop ---------- */
 let drag = null;
 function geom() {
@@ -399,6 +536,7 @@ function geom() {
 function clearPreview() { cells.forEach(el => el.classList.remove('pv', 'hl')); renderBoard(); }
 trayEl.addEventListener('pointerdown', e => {
   const slot = e.target.closest('.slot'); if (!slot || !st || st.over || drag) return;
+  if (aim) cancelAim();
   const i = +slot.dataset.i, p = st.tray[i]; if (!p) return;
   e.preventDefault(); ctx();
   const g = geom(), sh = SHAPES[p.s], ph = pieceHTML(sh, COLORS[p.c], g.cs, g.pitch - g.cs);
@@ -436,9 +574,13 @@ window.addEventListener('pointercancel', endDrag);
 /* ---------- screens ---------- */
 const show = (id, on = true) => { $(id).hidden = !on; };
 function startGame(resume) {
-  ctx();
-  if (resume && save.run) { st = save.run; } else { st = newRun(); refill(); }
-  ['menu', 'over', 'pause'].forEach(id => show(id, false));
+  ctx(); aim = null;
+  if (resume && save.run) { st = save.run; } else {
+    st = newRun(); refill();
+    if (useHead && save.shop.heads > 0) { save.shop.heads--; st.score = 500; }
+    useHead = false;
+  }
+  ['menu', 'over', 'pause', 'shop'].forEach(id => show(id, false));
   render(); showTip(); persist(); music(true);
 }
 let earned = 0, doubled = false;
@@ -446,7 +588,7 @@ function gameOver() {
   if (st.over) return;
   st.over = true; music(false); SFX.over(); buzz([40, 60, 40]);
   const isBest = st.score > save.best;
-  earned = Math.floor(st.score / 50) + (isBest ? 50 : 0); doubled = false;
+  earned = Math.floor(st.score / 50) + (isBest ? 50 : 0); if (save.shop.doubler) earned *= 2; doubled = false;
   const xp = Math.floor(st.score / 10);
   save.coins += earned; save.xp += xp; save.games++;
   if (isBest) { save.best = st.score; setTimeout(SFX.best, 700); }
@@ -478,7 +620,62 @@ $('rstBtn').onclick = () => startGame(false);
 $('menuBtn').onclick = () => { show('pause', false); openMenu(); };
 $('playBtn').onclick = () => startGame(false);
 $('contBtn').onclick = () => startGame(true);
-function openMenu() { music(false); $('contBtn').hidden = !save.run; $('playBtn').textContent = save.run ? 'New game' : 'Play'; show('menu'); $('tip').hidden = true; }
+function openMenu() {
+  music(false); $('contBtn').hidden = !save.run; $('playBtn').textContent = save.run ? 'New game' : 'Play';
+  syncHead(); show('menu'); $('tip').hidden = true;
+}
+
+/* ---------- shop ---------- */
+let useHead = false;
+function syncHead() {
+  const n = save.shop.heads; $('hsRow').hidden = !n;
+  if (!n) useHead = false;
+  $('hsLbl').textContent = 'Head start · +500 (' + n + ' left)';
+  $('hsTg').setAttribute('aria-pressed', useHead && n > 0);
+}
+$('hsTg').onclick = () => { if (!save.shop.heads) return; useHead = !useHead; syncHead(); buzz(10); };
+const coinBtn = (label, cls) => `<button class="buy ${cls}">${label}</button>`;
+function priceBtn(cost, afford) { return `<button class="buy" ${afford ? '' : 'disabled'}><span class="coin"></span>${cost.toLocaleString()}</button>`; }
+function renderShop() {
+  $('shopCoins').textContent = save.coins.toLocaleString();
+  const b = save.shop.boosters;
+  $('shopBoosters').innerHTML = SHOP.boosters.map(d => `<div class="item"><h4>${d.name}${b[d.id] ? ' <small style="color:var(--soft)">×' + b[d.id] + '</small>' : ''}</h4><p>${d.desc} · pack of ${d.qty}</p>${priceBtn(d.cost, save.coins >= d.cost).replace('<button ', `<button data-cat="boosters" data-id="${d.id}" `)}</div>`).join('');
+  const cosmetic = (cat, list, eq) => SHOP[cat].map(d => {
+    const owned = list.includes(d.id), sel = eq === d.id;
+    const swatch = d.sw ? `<div class="sw"><span style="background:${d.sw[0]}"></span><span style="background:${d.sw[1]}"></span></div>` : `<div class="sw" data-skin="${d.id}"><span style="--c:#ff6b5b;background:#ff6b5b"></span><span style="--c:#3a86ff;background:#3a86ff"></span></div>`;
+    const btn = sel ? coinBtn('Equipped', 'eq') : owned ? coinBtn('Equip', 'own') : priceBtn(d.cost, save.coins >= d.cost);
+    return `<div class="item">${swatch}<h4>${d.name}</h4>${btn.replace('<button ', `<button data-cat="${cat}" data-id="${d.id}" `)}</div>`;
+  }).join('');
+  $('shopThemes').innerHTML = cosmetic('themes', save.shop.themes, save.shop.theme);
+  $('shopSkins').innerHTML = cosmetic('skins', save.shop.skins, save.shop.skin);
+  $('shopUtility').innerHTML = SHOP.utility.map(d => {
+    let btn;
+    if (d.id === 'doubler') btn = save.shop.doubler ? coinBtn('Owned', 'own') : priceBtn(d.cost, save.coins >= d.cost);
+    else btn = priceBtn(d.cost, save.coins >= d.cost);
+    const note = d.id === 'headstart' && save.shop.heads ? ' <small style="color:var(--soft)">×' + save.shop.heads + '</small>' : '';
+    return `<div class="item"><h4>${d.name}${note}</h4><p>${d.desc}</p>${btn.replace('<button ', `<button data-cat="utility" data-id="${d.id}" `)}</div>`;
+  }).join('');
+}
+function buy(cat, id) {
+  const item = SHOP[cat].find(x => x.id === id); if (!item) return;
+  if (cat === 'themes' || cat === 'skins') {
+    const list = save.shop[cat], key = cat === 'themes' ? 'theme' : 'skin';
+    if (list.includes(id)) { save.shop[key] = id; SFX.pick(); }
+    else if (save.coins >= item.cost) { save.coins -= item.cost; list.push(id); save.shop[key] = id; SFX.coin(); }
+    else return SFX.bad();
+    applyCosmetics();
+  } else if (cat === 'boosters') {
+    if (save.coins < item.cost) return SFX.bad();
+    save.coins -= item.cost; save.shop.boosters[id] += item.qty; SFX.coin();
+  } else {
+    if (id === 'doubler') { if (save.shop.doubler) return; if (save.coins < item.cost) return SFX.bad(); save.coins -= item.cost; save.shop.doubler = true; SFX.coin(); }
+    else { if (save.coins < item.cost) return SFX.bad(); save.coins -= item.cost; save.shop.heads += item.qty; SFX.coin(); }
+  }
+  persist(); renderShop(); renderHud();
+}
+$('shop').addEventListener('click', e => { const btn = e.target.closest('.buy'); if (!btn || !btn.dataset.cat) return; buy(btn.dataset.cat, btn.dataset.id); });
+$('shopBtn').onclick = () => { renderShop(); show('menu', false); show('shop'); };
+$('shopBack').onclick = () => { show('shop', false); openMenu(); };
 const playing = () => st && st.live && !st.over && $('menu').hidden && $('over').hidden && $('settings').hidden;
 const autoPause = () => { if (playing() && $('pause').hidden) { syncSet(); show('pause'); } music(false); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) autoPause(); });
@@ -488,6 +685,7 @@ window.bfAppPause = autoPause;
 // Back button. Returns true when the game handled it, false to let the app close.
 window.bfBack = () => {
   if (!$('adOv').hidden) return true;
+  if (!$('shop').hidden) { show('shop', false); openMenu(); return true; }
   if (!$('settings').hidden) { show('settings', false); openMenu(); return true; }
   if (!$('pause').hidden) { show('pause', false); music(true); return true; }
   if (!$('over').hidden) { show('over', false); openMenu(); return true; }
@@ -511,7 +709,7 @@ $('setBtn').onclick = () => { syncSet(); show('menu', false); show('settings'); 
 $('setBack').onclick = () => { show('settings', false); openMenu(); };
 $('resetBtn').onclick = () => {
   const b = $('resetBtn');
-  if (b.dataset.armed) { const set = save.set; save = JSON.parse(JSON.stringify(DEF)); save.set = set; st = newRun(); demo(); persist(); b.textContent = 'Progress reset'; delete b.dataset.armed; return; }
+  if (b.dataset.armed) { const set = save.set; save = clone(DEF); save.set = set; applyCosmetics(); st = newRun(); demo(); persist(); b.textContent = 'Progress reset'; delete b.dataset.armed; return; }
   b.dataset.armed = 1; b.textContent = 'Tap again to erase scores, coins and XP';
 };
 
@@ -528,7 +726,7 @@ function demo() {
 /* ---------- boot ---------- */
 function start(data) {
   save = data && data.save ? data.save : load();
-  applyTheme(); syncSet();
+  applyTheme(); applyCosmetics(); syncSet();
   if (data && data.st && data.st.live && !data.st.over) { st = data.st; render(); show('menu', false); showTip(); return; }
   demo(); openMenu();
 }
