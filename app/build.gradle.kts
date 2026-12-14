@@ -37,6 +37,7 @@ dependencies {
     implementation("androidx.activity:activity:1.10.1")
     implementation("androidx.core:core:1.16.0")
     implementation("androidx.webkit:webkit:1.14.0")
+    implementation("com.google.android.gms:play-services-ads:23.6.0") // AdMob (interstitial + rewarded)
 }
 
 /*

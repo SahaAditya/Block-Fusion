@@ -77,9 +77,8 @@ WHY YOU'LL LIKE IT
 • Quick games of two to five minutes.
 
 PLAY ANYWHERE
-• No internet needed.
-• No ads.
-• No account and no data collected. Your scores stay on your phone.
+• No account needed — your scores stay on your phone.
+• Play offline; a connection is only used to load ads.
 ```
 
 **Graphics** (all in `branding/`):
@@ -100,9 +99,9 @@ PLAY ANYWHERE
 | --- | --- |
 | Privacy policy | `https://sahaaditya.github.io/Block-Fusion/privacy.html` |
 | App access | **All functionality is available without special access** |
-| Ads | **No, my app does not contain ads** |
-| Content rating | Start questionnaire → category **Game** → answer **No** to violence, fear, sexuality, language, drugs, gambling, user interaction/chat, sharing location, digital purchases. Expected result: **Everyone / PEGI 3**. |
-| Target audience | Recommended for launch: **13–15, 16–17, 18+**. Choosing under-13 ages adds Google's Families policy review; the game would qualify (no ads, no data) but review is stricter and slower. You can add younger ages in a later update. If asked whether the app *unintentionally appeals to children*, answer honestly. |
+| Ads | **Yes, my app contains ads** (AdMob rewarded + interstitial) |
+| Content rating | Start questionnaire → category **Game** → answer **No** to violence, fear, sexuality, language, drugs, gambling, user interaction/chat, sharing location, digital purchases; answer **Yes** if asked whether the app contains ads. Expected result: **Everyone / PEGI 3**. |
+| Target audience | Recommended for launch: **13–15, 16–17, 18+**. Do **not** pick under-13: the app shows ads and uses the advertising ID, so Families-policy review would be stricter (ads must be Families-certified). Keeping 13+ avoids that. If asked whether the app *unintentionally appeals to children*, answer honestly. |
 | News app | No |
 | COVID-19 / health apps | No / not applicable |
 | Data safety | See below |
@@ -110,15 +109,19 @@ PLAY ANYWHERE
 | Financial features | None |
 | Health | None |
 
-**Data safety form:**
+**Data safety form:** The game itself collects nothing, but the **AdMob SDK does**, and Google requires you to declare it. Declare on AdMob's behalf:
 
 | Question | Answer |
 | --- | --- |
-| Does your app collect or share any of the required user data types? | **No** |
-| (If asked) Is all user data encrypted in transit? | Not applicable, no data leaves the device |
-| Do you provide a way for users to request that their data be deleted? | Not applicable, no data is collected; local data is removed by uninstalling or *Settings → Reset progress* |
+| Does your app collect or share any of the required user data types? | **Yes** |
+| Which data types? | **Device or other IDs** (advertising ID); **Location → Approximate location** (from IP, for ads); under **App activity**, app interactions if prompted for ads measurement |
+| For each: collected or shared? | **Collected and shared** (AdMob/Google is a third party) |
+| Purpose | **Advertising or marketing** (and Analytics for measurement) |
+| Is this data required or optional? | Required |
+| Is all user data encrypted in transit? | **Yes** (AdMob uses HTTPS) |
+| Do you provide a way for users to request that their data be deleted? | Point to device *Settings → Google → Ads* (reset/limit advertising ID); local game data is removed by uninstalling or *Settings → Reset progress* |
 
-The result shows "No data collected" and "No data shared" on the store page.
+Tip: in the Data safety form, AdMob publishes an official **"Data safety" guidance** list of exactly which types it collects — follow Google's AdMob data-safety help page to match it precisely. The store page will then show these under "Data shared" / "Data collected".
 
 ## Step 7 — Closed test (required for new personal accounts)
 

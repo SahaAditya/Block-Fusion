@@ -29,6 +29,16 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.FullScreenContentCallback;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+import com.google.android.gms.ads.rewarded.RewardedAd;
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback;
+
 /**
  * Hosts the Block Fusion game (assets/index.html) full screen in a WebView.
  * The page is served from https://appassets.androidplatform.net so that
@@ -40,7 +50,16 @@ public class MainActivity extends ComponentActivity {
     private static final String START_URL = "https://" + HOST + "/assets/index.html";
     private static final int BOARD_COLOR = 0xFF26243C;
 
+    // === AdMob ad units ===
+    // These are Google's official TEST ad units. They are safe to ship while testing.
+    // Before launch, create your own units at admob.google.com and replace BOTH of these,
+    // and the APPLICATION_ID in AndroidManifest.xml, with your real AdMob ids.
+    private static final String INTERSTITIAL_UNIT = "ca-app-pub-3940256099942544/1033173712";
+    private static final String REWARDED_UNIT = "ca-app-pub-3940256099942544/5224354917";
+
     private WebView web;
+    private InterstitialAd interstitialAd;
+    private RewardedAd rewardedAd;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -106,6 +125,12 @@ public class MainActivity extends ComponentActivity {
 
         web.addJavascriptInterface(new Bridge(), "BFNative");
 
+        // Initialise the ads SDK and preload the first interstitial and rewarded ad.
+        MobileAds.initialize(this, status -> {
+            loadInterstitial();
+            loadRewarded();
+        });
+
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
             web.loadUrl(START_URL);
         }
@@ -128,6 +153,30 @@ public class MainActivity extends ComponentActivity {
                 });
             }
         });
+    }
+
+    // === Ads ===
+    private void loadInterstitial() {
+        InterstitialAd.load(this, INTERSTITIAL_UNIT, new AdRequest.Builder().build(),
+                new InterstitialAdLoadCallback() {
+                    @Override public void onAdLoaded(InterstitialAd ad) { interstitialAd = ad; }
+                    @Override public void onAdFailedToLoad(LoadAdError error) { interstitialAd = null; }
+                });
+    }
+
+    private void loadRewarded() {
+        RewardedAd.load(this, REWARDED_UNIT, new AdRequest.Builder().build(),
+                new RewardedAdLoadCallback() {
+                    @Override public void onAdLoaded(RewardedAd ad) { rewardedAd = ad; }
+                    @Override public void onAdFailedToLoad(LoadAdError error) { rewardedAd = null; }
+                });
+    }
+
+    // Report a rewarded-ad outcome back to the game (window.bfAdResult(id, earned)).
+    private void adResult(String id, boolean earned) {
+        if (web != null) {
+            web.evaluateJavascript("window.bfAdResult && window.bfAdResult('" + id + "'," + earned + ")", null);
+        }
     }
 
     private void hideSystemBars() {
@@ -179,6 +228,36 @@ public class MainActivity extends ComponentActivity {
         @JavascriptInterface
         public String platform() {
             return "android";
+        }
+
+        /** Show a full-screen interstitial if one is ready, then preload the next. */
+        @JavascriptInterface
+        public void showInterstitial() {
+            runOnUiThread(() -> {
+                if (interstitialAd == null) { loadInterstitial(); return; }
+                interstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                    @Override public void onAdDismissedFullScreenContent() { interstitialAd = null; loadInterstitial(); }
+                    @Override public void onAdFailedToShowFullScreenContent(AdError e) { interstitialAd = null; loadInterstitial(); }
+                });
+                interstitialAd.show(MainActivity.this);
+            });
+        }
+
+        /**
+         * Show a rewarded ad for the given placement. When it finishes, the game is told
+         * whether the reward was earned via window.bfAdResult(id, true|false).
+         */
+        @JavascriptInterface
+        public void showRewarded(String placement, String id) {
+            runOnUiThread(() -> {
+                if (rewardedAd == null) { adResult(id, false); loadRewarded(); return; }
+                final boolean[] earned = {false};
+                rewardedAd.setFullScreenContentCallback(new FullScreenContentCallback() {
+                    @Override public void onAdDismissedFullScreenContent() { rewardedAd = null; loadRewarded(); adResult(id, earned[0]); }
+                    @Override public void onAdFailedToShowFullScreenContent(AdError e) { rewardedAd = null; loadRewarded(); adResult(id, false); }
+                });
+                rewardedAd.show(MainActivity.this, rewardItem -> earned[0] = true);
+            });
         }
 
         /** ms is a JSON number (e.g. "25") or array pattern (e.g. "[20,30,20]"). */
