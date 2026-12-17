@@ -87,7 +87,7 @@ PLAY ANYWHERE
 | --- | --- |
 | App icon (512×512, 32-bit PNG) | `branding/play-store-icon-512.png` |
 | Feature graphic (1024×500) | `branding/play-feature-graphic-1024x500.png` |
-| Phone screenshots (2–8) | `branding/screenshots/02-place.png`, `03-combo.png`, `04-dark.png`, `01-menu.png` (in that order) |
+| Phone screenshots (2–8, 1080×1920) | `branding/screenshots/` — suggested order: `02-candy-neon.png`, `03-forest-wooden.png`, `04-midnight-flat.png`, `06-shop-top.png`, `01-menu.png` |
 
 **Category:** Game → **Puzzle**. **Tags:** Puzzle, Block puzzle, Casual, Offline (choose what Play offers).
 **Contact email (you):** required; shown publicly. Use an address you're happy to publish.
