@@ -23,3 +23,6 @@ Thumbs.db
 /app/release/
 *.aab
 *.apk
+
+# Local backups (not for the repo; git history already has old versions)
+design-backup/
