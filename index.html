@@ -276,9 +276,9 @@ function mergeShop(s) {
   s = s || {};
   const themes = [...new Set(['classic', ...(s.themes || [])])], skins = [...new Set(['glossy', ...(s.skins || [])])];
   const theme = themes.includes(s.theme) ? s.theme : 'classic', skin = skins.includes(s.skin) ? s.skin : 'glossy';
-  return { ...DEF.shop, ...s, themes, skins, theme, skin, boosters: { ...DEF.shop.boosters, ...(s.boosters || {}) }, doubler: !!s.doubler, heads: s.heads | 0 };
+  return Object.assign({}, DEF.shop, s, { themes, skins, theme, skin, boosters: Object.assign({}, DEF.shop.boosters, s.boosters || {}), doubler: !!s.doubler, heads: s.heads | 0 });
 }
-const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? { ...DEF, ...v, set: { ...DEF.set, ...v.set }, shop: mergeShop(v.shop) } : clone(DEF); } catch (e) { return clone(DEF); } };
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? Object.assign({}, DEF, v, { set: Object.assign({}, DEF.set, v.set), shop: mergeShop(v.shop) }) : clone(DEF); } catch (e) { return clone(DEF); } };
 const persist = () => { save.run = st && !st.over && st.live ? st : null; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 
 /* ---------- shop ---------- */
