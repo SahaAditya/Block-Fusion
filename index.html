@@ -260,7 +260,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px
 {
 const N = 8, KEY = 'blockfusion.v1';
 const COLORS = ['#ff5a5f','#ffb020','#19c3a1','#3d7bff','#ff4fa3','#8b5cf6','#7ed957'];
-const parse = s => s.split('/').flatMap((row, r) => [...row].map((ch, c) => ch === 'x' ? [r, c] : null).filter(Boolean));
+const parse = s => s.split('/').reduce((acc, row, r) => acc.concat([...row].map((ch, c) => ch === 'x' ? [r, c] : null).filter(Boolean)), []);
 const SHAPES = ['x','xx','x/x','xxx','x/x/x','xxxx','x/x/x/x','xxxxx','x/x/x/x/x','xx/xx','xxx/xxx/xxx','xxx/xxx','xx/xx/xx',
   'xx/x.','xx/.x','x./xx','.x/xx','xxx/x..','xxx/..x','x../xxx','..x/xxx','xx/x./x.','xx/.x/.x','x./x./xx','.x/.x/xx',
   'xxx/.x.','.x./xxx','x./xx/x.','.x/xx/.x','xx./.xx','.xx/xx.','x./xx/.x','.x/xx/x.',
@@ -278,8 +278,8 @@ function mergeShop(s) {
   const theme = themes.includes(s.theme) ? s.theme : 'classic', skin = skins.includes(s.skin) ? s.skin : 'glossy';
   return { ...DEF.shop, ...s, themes, skins, theme, skin, boosters: { ...DEF.shop.boosters, ...(s.boosters || {}) }, doubler: !!s.doubler, heads: s.heads | 0 };
 }
-const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? { ...DEF, ...v, set: { ...DEF.set, ...v.set }, shop: mergeShop(v.shop) } : clone(DEF); } catch { return clone(DEF); } };
-const persist = () => { save.run = st && !st.over && st.live ? st : null; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
+const load = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v ? { ...DEF, ...v, set: { ...DEF.set, ...v.set }, shop: mergeShop(v.shop) } : clone(DEF); } catch (e) { return clone(DEF); } };
+const persist = () => { save.run = st && !st.over && st.live ? st : null; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 
 /* ---------- shop ---------- */
 const SHOP = {
@@ -346,7 +346,7 @@ function mockRewarded(placement) {
 
 /* ---------- audio ---------- */
 let ac = null, musicTimer = null, beat = 0;
-const ctx = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch { ac = null; } } if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); return ac; };
+const ctx = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ac = null; } } if (ac && ac.state === 'suspended') ac.resume().catch(() => {}); return ac; };
 function tone(f, d = .12, type = 'sine', v = .2, when = 0, bus = 'sfx') {
   const a = ac; if (!a) return; const vol = v * (bus === 'sfx' ? save.set.sfx : save.set.music); if (vol <= 0) return;
   const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
@@ -374,7 +374,7 @@ function music(on) {
     beat++;
   }, 420);
 }
-const buzz = ms => { if (!save.set.vib) return; try { if (window.BFNative) BFNative.vibrate(JSON.stringify(ms)); else navigator.vibrate?.(ms); } catch {} };
+const buzz = ms => { if (!save.set.vib) return; try { if (window.BFNative) BFNative.vibrate(JSON.stringify(ms)); else if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
 
 /* ---------- game state ---------- */
 const empty = () => Array(N * N).fill(0);
@@ -744,11 +744,10 @@ function start(data) {
   if (data && data.st && data.st.live && !data.st.over) { st = data.st; render(); show('menu', false); showTip(); return; }
   demo(); openMenu();
 }
-window.claude?.hot?.snapshot?.(() => ({ save, st }));
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+start({});
 
 /* ---------- offline / installable app ---------- */
-try { if (!window.BFNative && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
+try { if (!window.BFNative && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 }
 </script>
 </body>
